@@ -10,5 +10,14 @@ resource "aws_quicksight_vpc_connection" "quicksight_vpc_connections" {
   dns_resolvers      = each.value.dns_resolvers
   region             = each.value.region
   tags               = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
